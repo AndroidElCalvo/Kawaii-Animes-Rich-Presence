@@ -1,0 +1,8 @@
+target/
+build/
+installer/*.jar
+installer/*.exe
+installer/*.res
+installer/*.pdb
+installer/*.obj
+*.log
