@@ -9,6 +9,12 @@ Muestra en Discord lo que estás viendo en la app de escritorio Kawaii Animes (W
 - Historial local del tiempo visto.
 - La presencia se quita al cerrar el reproductor o tras 5 minutos en pausa.
 
+## Preview
+
+<p align="center">
+  <img src="preview.png" width="500" alt="Kawaii Animes Discord Rich Presence Preview">
+</p>
+
 ## Requisitos
 
 - Windows de 64 bits, con la app Kawaii Animes instalada
