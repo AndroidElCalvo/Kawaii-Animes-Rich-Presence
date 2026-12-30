@@ -150,7 +150,8 @@ final class PresenceWorker implements Runnable {
             return;
         }
 
-        String title = clamp(metadata.english(episode.anime));
+        Metadata.Info info = metadata.info(episode.anime);
+        String title = clamp(info.title);
         String poster = (episode.poster == null || episode.poster.isEmpty())
             ? "logo" : Metadata.posterUrl(episode.poster);
 
@@ -165,7 +166,7 @@ final class PresenceWorker implements Runnable {
         String activity = "{"
             + "\"type\":3,"
             + "\"details\":" + jsonString(title) + ","
-            + "\"state\":" + jsonString("Temporada " + Metadata.season(episode.anime) + " | Episodio " + episode.number) + ","
+            + "\"state\":" + jsonString(info.label + " | Episodio " + episode.number) + ","
             + "\"timestamps\":" + timestamps + ","
             + "\"assets\":{"
             + "\"large_image\":" + jsonString(poster) + ","
