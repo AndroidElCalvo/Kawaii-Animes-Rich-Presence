@@ -1,0 +1,1 @@
+package com.darkdeveloper.kawaiianimes.ui.player.platform; public final class PlaybackState { public boolean isPlaying(){return false;} public boolean isBuffering(){return false;} public long getPositionMs(){return 0;} public long getDurationMs(){return 0;} }

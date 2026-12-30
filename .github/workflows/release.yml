@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compilar
+        run: |
+          mkdir -p build/stubs build/classes dist
+          javac --release 21 -d build/stubs $(find stubs -name '*.java')
+          javac --release 21 -encoding UTF-8 -cp build/stubs -d build/classes launcher/src/*.java
+          jar cf dist/presence.jar -C build/classes . -C launcher/patched . -C launcher/res discord_on.png -C launcher/res discord_off.png
+
+      - name: Empaquetar
+        run: |
+          cp installer/*.bat installer/*.ps1 dist/
+          cd dist
+          zip "../KawaiiAnimes-Presence-$GITHUB_REF_NAME.zip" presence.jar *.bat *.ps1
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" KawaiiAnimes-Presence-*.zip --title "$GITHUB_REF_NAME" --generate-notes

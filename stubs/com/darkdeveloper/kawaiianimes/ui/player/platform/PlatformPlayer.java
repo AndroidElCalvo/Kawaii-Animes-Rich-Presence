@@ -1,0 +1,1 @@
+package com.darkdeveloper.kawaiianimes.ui.player.platform; public final class PlatformPlayer { public kotlinx.coroutines.flow.StateFlow<PlaybackState> getState(){return null;} public java.awt.Component getVideoPanel(){return null;} }

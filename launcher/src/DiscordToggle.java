@@ -50,6 +50,23 @@ public final class DiscordToggle {
         }
     }
 
+    private static volatile String anime;
+    private static volatile int number;
+
+    /** Lo llama el reproductor con el anime y episodio que tiene en pantalla. */
+    public static void nowPlaying(String animeName, int episodeNumber) {
+        anime = animeName;
+        number = episodeNumber;
+    }
+
+    static String anime() {
+        return anime;
+    }
+
+    static int number() {
+        return number;
+    }
+
     public static void render(Composer composer, float size) {
         composer.startReplaceGroup(1145656131);
         Function0<Unit> onClick = DiscordToggle::toggle;
