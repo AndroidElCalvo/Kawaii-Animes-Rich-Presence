@@ -5,6 +5,12 @@ import java.io.StringWriter;
 public class Launcher {
     public static void main(String[] args) throws Throwable {
         AppLog.reset();
+        // Antes de que la app cargue la clase del reproductor
+        try {
+            PlayerPatcher.apply();
+        } catch (Throwable error) {
+            AppLog.write("No se parcheo el reproductor: " + error);
+        }
         try {
             PresenceWorker.start();
         } catch (Throwable error) {

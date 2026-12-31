@@ -69,10 +69,9 @@ romper el parche.
 | Ruta | Contenido |
 | --- | --- |
 | `launcher/src/` | Arranque, lectura del reproductor, Discord, AniList, historial — todo Java |
-| `launcher/patched/` | Clase de la app con el botón insertado (solo binario) |
 | `installer/` | Instalador en lotes/PowerShell |
 
-`launcher/patched/.../CommonPlayerControlsKt.class` es una clase de Kawaii Animes modificada para llamar a `DiscordToggle.render`. No hay código fuente de ese archivo.
+El botón se agrega al arrancar: `PlayerPatcher` modifica en memoria los controles de la versión instalada, sin incluir clases de Kawaii Animes. Si una actualización cambia la barra superior, el reproductor sigue funcionando y solo falta el botón (ver `latest.log`). `compilar.bat` avisa si ya no encaja.
 
 ## Datos y privacidad
 

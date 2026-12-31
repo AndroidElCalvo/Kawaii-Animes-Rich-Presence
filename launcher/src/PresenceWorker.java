@@ -70,8 +70,8 @@ final class PresenceWorker implements Runnable {
     private static PlatformPlayer tryGetPlayer() {
         try {
             Koin koin = GlobalContext.INSTANCE.get();
-            KClass<PlatformPlayer> kClass = Reflection.getOrCreateKotlinClass(PlatformPlayer.class);
-            return koin.get(kClass, null, null);
+            KClass kClass = Reflection.getOrCreateKotlinClass(PlatformPlayer.class);
+            return (PlatformPlayer) koin.get(kClass, null, null);
         } catch (Throwable error) {
             return null;
         }
@@ -82,8 +82,8 @@ final class PresenceWorker implements Runnable {
         double step = Math.min((nowMs - previousTick) / 1000.0, 5.0);
         previousTick = nowMs;
 
-        StateFlow<PlaybackState> stateFlow = player.getState();
-        PlaybackState state = stateFlow.getValue();
+        StateFlow stateFlow = player.getState();
+        PlaybackState state = (PlaybackState) stateFlow.getValue();
         boolean hasMedia = state.getDurationMs() > 0 || state.isPlaying() || state.isBuffering();
         // Al salir del reproductor, el panel de video se quita de la ventana
         if (!hasMedia || !player.getVideoPanel().isDisplayable()) {
