@@ -16,14 +16,14 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
 
       - name: Compilar
         run: |
           mkdir -p build/stubs build/classes dist
-          javac --release 21 -d build/stubs $(find stubs -name '*.java')
-          javac --release 21 -encoding UTF-8 -cp build/stubs -d build/classes launcher/src/*.java
-          jar cf dist/presence.jar -C build/classes . -C launcher/patched . -C launcher/res discord_on.png -C launcher/res discord_off.png
+          javac --release 25 -d build/stubs $(find stubs -name '*.java')
+          javac --release 25 -encoding UTF-8 -cp build/stubs -d build/classes $(find launcher/src -name '*.java')
+          jar cf dist/presence.jar -C build/classes . -C launcher/res discord_on.png -C launcher/res discord_off.png
 
       - name: Empaquetar
         run: |
